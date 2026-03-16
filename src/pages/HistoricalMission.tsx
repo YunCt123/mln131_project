@@ -2,26 +2,46 @@ import { Link } from "react-router-dom";
 
 const missionTasks = [
   {
-    num: "01",
-    title: "Lật đổ chế độ tư bản chủ nghĩa",
-    desc: "Giai cấp công nhân đấu tranh chống lại sự áp bức và bóc lột của giai cấp tư sản nhằm thay đổi hệ thống xã hội hiện tại.",
+    area: "Kinh tế",
+    title: "Giải phóng lực lượng sản xuất",
+    desc: "Giai cấp công nhân là nhân tố hàng đầu của lực lượng sản xuất xã hội hóa cao, đại biểu cho quan hệ sản xuất mới dựa trên chế độ công hữu.",
   },
   {
-    num: "02",
-    title: "Thiết lập chính quyền của giai cấp công nhân",
-    desc: "Sau khi giành được chính quyền, giai cấp công nhân sẽ xây dựng nhà nước mới nhằm bảo vệ quyền lợi của nhân dân lao động.",
+    area: "Chính trị - xã hội",
+    title: "Lật đổ ách thống trị tư sản",
+    desc: "Tiến hành cách mạng xã hội chủ nghĩa, thiết lập chính quyền nhà nước của nhân dân lao động, thực hiện chuyên chính vô sản.",
   },
   {
-    num: "03",
-    title: "Xây dựng xã hội xã hội chủ nghĩa",
-    desc: "Mục tiêu là thiết lập một xã hội công bằng, nơi tư liệu sản xuất thuộc về toàn xã hội và mọi người đều có cơ hội phát triển.",
+    area: "Văn hóa - tư tưởng",
+    title: "Xây dựng nền tảng tư tưởng mới",
+    desc: "Xây dựng hệ tư tưởng Mác - Lênin, cải tạo tâm lý xã hội cũ và phát triển nền văn hóa tiên tiến, đậm đà bản sắc dân tộc, giàu tính nhân văn.",
   },
 ];
 
-const meanings = [
-  { icon: "🏛️", label: "Giải phóng giai cấp công nhân" },
-  { icon: "🌍", label: "Giải phóng toàn xã hội" },
-  { icon: "⚖️", label: "Xây dựng xã hội công bằng" },
+const objectiveConditions = [
+  {
+    title: "Địa vị kinh tế - xã hội",
+    desc: "Giai cấp công nhân là sản phẩm của nền đại công nghiệp, đại diện cho phương thức sản xuất tiên tiến và giữ vai trò quyết định trong xã hội hiện đại.",
+  },
+  {
+    title: "Đặc điểm chính trị - xã hội",
+    desc: "Từ môi trường lao động công nghiệp, công nhân rèn luyện được tính tổ chức và kỷ luật cao, tinh thần cách mạng triệt để và bản chất quốc tế.",
+  },
+];
+
+const subjectiveConditions = [
+  {
+    title: "Phát triển bản thân giai cấp công nhân",
+    desc: "Cả số lượng và chất lượng đều cần được nâng cao, đặc biệt là trình độ học vấn, kỹ năng nghề nghiệp và năng lực tiếp cận khoa học - công nghệ.",
+  },
+  {
+    title: "Vai trò của Đảng Cộng sản",
+    desc: "Đảng là đội tiên phong, đưa lý luận khoa học của chủ nghĩa Mác - Lênin vào phong trào công nhân để biến khả năng lịch sử thành hiện thực.",
+  },
+  {
+    title: "Liên minh giai cấp và lực lượng xã hội",
+    desc: "Cần xây dựng liên minh công nhân - nông dân và mở rộng đoàn kết với các tầng lớp nhân dân lao động để tạo nền tảng chính trị - xã hội vững chắc.",
+  },
 ];
 
 export default function HistoricalMission() {
@@ -35,8 +55,8 @@ export default function HistoricalMission() {
             Sứ Mệnh <span className="italic text-red-400">Lịch Sử</span>
           </h1>
           <p className="text-gray-400 text-base max-w-2xl leading-relaxed">
-            Theo quan điểm của chủ nghĩa Mác – Lênin, giai cấp công nhân có sứ mệnh lịch sử là
-            xóa bỏ chế độ tư bản chủ nghĩa và xây dựng xã hội xã hội chủ nghĩa và cộng sản chủ nghĩa.
+            Nội dung sứ mệnh lịch sử của giai cấp công nhân và các điều kiện để biến sứ mệnh đó
+            từ khả năng khách quan thành hiện thực cách mạng.
           </p>
         </div>
       </div>
@@ -46,27 +66,25 @@ export default function HistoricalMission() {
         <section>
           <div className="flex items-center gap-4 mb-8">
             <h2 className="text-sm font-black text-red-700 uppercase tracking-widest whitespace-nowrap">
-              3. SỨ MỆNH LỊCH SỬ CỦA GIAI CẤP CÔNG NHÂN
+              2. NỘI DUNG SỨ MỆNH LỊCH SỬ
             </h2>
             <div className="flex-1 h-px bg-gray-200" />
           </div>
 
           <p className="text-gray-600 leading-relaxed mb-8">
-            Theo quan điểm của chủ nghĩa Mác – Lênin, giai cấp công nhân có sứ mệnh lịch sử là
-            xóa bỏ chế độ tư bản chủ nghĩa và xây dựng một xã hội mới – xã hội xã hội chủ nghĩa
-            và cộng sản chủ nghĩa. Sứ mệnh này bao gồm các nhiệm vụ chính:
+            Sứ mệnh lịch sử của giai cấp công nhân không chỉ dừng ở việc lật đổ một trật tự cũ,
+            mà còn là quá trình kiến tạo xã hội mới trên cả ba phương diện kinh tế, chính trị - xã hội
+            và văn hóa - tư tưởng:
           </p>
 
           <div className="border border-gray-200 divide-y divide-gray-200">
             {missionTasks.map((item) => (
               <div
-                key={item.num}
+                key={item.area}
                 className="flex gap-6 p-6 bg-white hover:bg-gray-50 transition-colors"
               >
-                <span className="text-3xl font-black text-red-100 font-serif shrink-0 leading-none w-10">
-                  {item.num}
-                </span>
                 <div>
+                  <p className="text-xs font-black text-red-700 uppercase tracking-wider mb-2">{item.area}</p>
                   <h3 className="text-sm font-black text-gray-900 mb-2 uppercase tracking-wide">
                     {item.title}
                   </h3>
@@ -81,60 +99,49 @@ export default function HistoricalMission() {
         <section>
           <div className="flex items-center gap-4 mb-8">
             <h2 className="text-sm font-black text-red-700 uppercase tracking-widest whitespace-nowrap">
-              4. VAI TRÒ CỦA ĐẢNG CỘNG SẢN
+              3. ĐIỀU KIỆN KHÁCH QUAN
             </h2>
             <div className="flex-1 h-px bg-gray-200" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="space-y-4 text-gray-600 leading-relaxed">
-              <p>
-                Theo <strong className="text-gray-900">Vladimir Lenin</strong>, để thực hiện sứ
-                mệnh lịch sử của mình, giai cấp công nhân cần có sự lãnh đạo của{" "}
-                <strong className="text-gray-900">Đảng Cộng sản</strong> – đội tiên phong của
-                giai cấp công nhân.
-              </p>
-              <p>
-                Đảng có nhiệm vụ tổ chức, lãnh đạo và định hướng phong trào cách mạng nhằm xây
-                dựng xã hội mới.
-              </p>
-            </div>
-            <div className="bg-red-700 text-white p-8">
-              <div className="text-yellow-300 text-5xl font-serif font-black leading-none mb-4">"</div>
-              <p className="italic text-red-100 leading-relaxed mb-4">
-                Hãy cho chúng tôi một tổ chức những người cách mạng và chúng tôi sẽ lật nhào
-                nước Nga.
-              </p>
-              <p className="text-xs font-black text-yellow-300 uppercase tracking-wider">
-                — Vladimir Lenin
-              </p>
-            </div>
+          <p className="text-gray-600 leading-relaxed mb-8">
+            Cơ sở khách quan quy định vai trò lịch sử của giai cấp công nhân bao gồm địa vị kinh tế - xã hội
+            và các phẩm chất chính trị được hình thành trong sản xuất công nghiệp hiện đại.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {objectiveConditions.map((item) => (
+              <div key={item.title} className="bg-white border border-gray-200 p-6">
+                <h3 className="text-xs font-black text-gray-900 uppercase tracking-wide mb-3">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* Section 5 */}
+        {/* Section 4 */}
         <section>
           <div className="flex items-center gap-4 mb-8">
             <h2 className="text-sm font-black text-red-700 uppercase tracking-widest whitespace-nowrap">
-              5. Ý NGHĨA CỦA SỨ MỆNH LỊCH SỬ
+              4. ĐIỀU KIỆN CHỦ QUAN
             </h2>
             <div className="flex-1 h-px bg-gray-200" />
           </div>
 
           <div className="bg-gray-50 border border-gray-200 p-8">
-            <p className="text-gray-700 leading-relaxed mb-8">
-              Sứ mệnh lịch sử của giai cấp công nhân không chỉ nhằm giải phóng chính họ mà còn{" "}
-              <strong>giải phóng toàn xã hội</strong> khỏi áp bức và bất công. Điều này góp phần
-              xây dựng một xã hội phát triển, dân chủ và công bằng hơn.
+            <p className="text-gray-700 leading-relaxed mb-6">
+              Để thực hiện được sứ mệnh lịch sử trong thực tế, giai cấp công nhân cần hội đủ các
+              điều kiện chủ quan sau:
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {meanings.map((item) => (
-                <div
-                  key={item.label}
-                  className="bg-white border border-gray-200 p-5 text-center hover:border-red-300 transition-colors"
-                >
-                  <span className="text-3xl block mb-2">{item.icon}</span>
-                  <p className="text-xs font-bold text-gray-700 uppercase tracking-wide">{item.label}</p>
+            <div className="space-y-3">
+              {subjectiveConditions.map((item) => (
+                <div key={item.title} className="bg-white border border-gray-200 p-5">
+                  <h3 className="text-xs font-black text-gray-900 uppercase tracking-wide mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>

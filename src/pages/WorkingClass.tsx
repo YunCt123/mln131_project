@@ -2,24 +2,24 @@ import { Link } from "react-router-dom";
 
 const characteristics = [
   {
+    icon: "🏭",
+    title: "Hình thành cùng nền đại công nghiệp",
+    desc: "Giai cấp công nhân là một tập đoàn xã hội ổn định, ra đời và phát triển gắn với tiến trình công nghiệp hóa hiện đại.",
+  },
+  {
     icon: "⚙️",
-    title: "Lao động công nghiệp hiện đại",
-    desc: "Lao động trong nền sản xuất công nghiệp hiện đại, vận hành máy móc và công nghệ tiên tiến, gắn liền với phương thức sản xuất tư bản chủ nghĩa.",
+    title: "Gắn với phương thức sản xuất hiện đại",
+    desc: "Họ trực tiếp hoặc gián tiếp vận hành công cụ sản xuất có tính công nghiệp ngày càng hiện đại và xã hội hóa cao.",
   },
   {
     icon: "🚫",
-    title: "Không sở hữu tư liệu sản xuất",
-    desc: "Không có tư liệu sản xuất, bị buộc phải bán sức lao động cho giai cấp tư sản để sinh tồn – đây là đặc điểm kinh tế cơ bản nhất.",
+    title: "Không có tư liệu sản xuất",
+    desc: "Trong xã hội tư bản chủ nghĩa, công nhân buộc phải bán sức lao động cho nhà tư bản để sinh sống.",
   },
   {
     icon: "⛓️",
     title: "Bị bóc lột giá trị thặng dư",
-    desc: "Bị giai cấp tư sản bóc lột thông qua giá trị thặng dư – phần giá trị do công nhân tạo ra nhưng không được trả công xứng đáng.",
-  },
-  {
-    icon: "✊",
-    title: "Tính tổ chức và kỷ luật cao",
-    desc: "Có tính tổ chức, kỷ luật cao và tinh thần đấu tranh cách mạng mạnh mẽ – được rèn luyện qua lao động tập thể trong nền đại công nghiệp.",
+    desc: "Đây là địa vị kinh tế điển hình của giai cấp công nhân trong quan hệ sản xuất tư bản chủ nghĩa.",
   },
 ];
 
@@ -34,8 +34,8 @@ export default function WorkingClass() {
             Giai Cấp <span className="italic text-red-400">Công Nhân</span>
           </h1>
           <p className="text-gray-400 text-base max-w-2xl leading-relaxed">
-            Quan điểm cơ bản của chủ nghĩa Mác – Lênin về giai cấp công nhân và đặc điểm của
-            họ trong xã hội tư bản chủ nghĩa.
+            Khái niệm và đặc điểm cốt lõi của giai cấp công nhân theo chủ nghĩa Mác – Lênin,
+            làm nền tảng để hiểu sứ mệnh lịch sử của giai cấp này.
           </p>
         </div>
       </div>
@@ -52,14 +52,15 @@ export default function WorkingClass() {
 
           <div className="space-y-4 text-gray-600 leading-relaxed">
             <p>
-              Theo học thuyết của <strong className="text-gray-900">Karl Marx</strong> và{" "}
-              <strong className="text-gray-900">Friedrich Engels</strong>, giai cấp công nhân là
-              những người lao động trong nền sản xuất công nghiệp hiện đại, không sở hữu tư liệu
-              sản xuất và phải bán sức lao động của mình cho giai cấp tư sản để kiếm sống.
+              Giai cấp công nhân là một tập đoàn xã hội ổn định, hình thành và phát triển cùng
+              với quá trình phát triển của nền công nghiệp hiện đại. Đây là lực lượng lao động
+              chủ yếu trong nền sản xuất có trình độ xã hội hóa cao.
             </p>
             <p>
-              Trong xã hội tư bản chủ nghĩa, giai cấp công nhân đóng vai trò quan trọng trong
-              quá trình sản xuất vật chất và là lực lượng trực tiếp tạo ra của cải cho xã hội.
+              Xét về phương thức sản xuất, họ là những người trực tiếp hoặc gián tiếp vận hành
+              các công cụ sản xuất công nghiệp ngày càng hiện đại. Xét về quan hệ sản xuất trong
+              chế độ tư bản chủ nghĩa, họ không có tư liệu sản xuất, phải bán sức lao động và bị
+              bóc lột giá trị thặng dư.
             </p>
           </div>
 
@@ -83,8 +84,8 @@ export default function WorkingClass() {
           </div>
 
           <p className="text-gray-600 leading-relaxed mb-8">
-            Giai cấp công nhân có một số đặc điểm cơ bản tạo nên vai trò lịch sử đặc biệt trong
-            sự phát triển của xã hội:
+            Những đặc điểm dưới đây cho thấy vì sao giai cấp công nhân vừa là sản phẩm của nền đại
+            công nghiệp, vừa là lực lượng có vai trò lịch sử đặc biệt trong tiến trình phát triển xã hội:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 border border-gray-200 divide-y md:divide-y-0 md:divide-x divide-gray-200">
@@ -113,11 +114,11 @@ export default function WorkingClass() {
 
         {/* Conclusion */}
         <div className="bg-gray-900 text-white p-8">
-          <h3 className="font-serif text-xl font-bold text-yellow-300 mb-4">Ý Nghĩa Lịch Sử</h3>
+          <h3 className="font-serif text-xl font-bold text-yellow-300 mb-4">Gợi Mở Học Tập</h3>
           <p className="text-gray-300 leading-relaxed">
-            Chính vì những đặc điểm trên, chủ nghĩa Mác – Lênin xác định giai cấp công nhân là
-            giai cấp tiên phong, có sứ mệnh lịch sử xóa bỏ chế độ tư bản chủ nghĩa và xây dựng
-            xã hội mới – xã hội xã hội chủ nghĩa và cộng sản chủ nghĩa.
+            Từ khái niệm và đặc điểm trên, có thể thấy giai cấp công nhân không chỉ là lực lượng
+            sản xuất quan trọng mà còn là chủ thể trung tâm trong lý luận về sứ mệnh lịch sử của
+            chủ nghĩa Mác – Lênin.
           </p>
         </div>
 

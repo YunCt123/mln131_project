@@ -4,6 +4,7 @@ const navLinks = [
   { to: "/", label: "TRANG CHỦ" },
   { to: "/working-class", label: "HỆ TƯ TƯỞNG" },
   { to: "/historical-mission", label: "LỊCH SỬ" },
+  { to: "/quiz", label: "QUIZ" },
   { to: "/about", label: "THƯ VIỆN" },
 ];
 
@@ -51,12 +52,7 @@ function MobileMenu() {
         </svg>
       </summary>
       <div className="absolute right-0 mt-2 w-52 bg-gray-900 border border-gray-700 rounded shadow-lg py-2 z-50">
-        {[
-          { to: "/", label: "TRANG CHỦ" },
-          { to: "/working-class", label: "HỆ TƯ TƯỞNG" },
-          { to: "/historical-mission", label: "LỊCH SỬ" },
-          { to: "/about", label: "THƯ VIỆN" },
-        ].map((link) => (
+        {navLinks.map((link) => (
           <NavLink
             key={link.to}
             to={link.to}
