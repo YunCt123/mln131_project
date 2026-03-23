@@ -5,6 +5,7 @@ import WorkingClass from "../pages/WorkingClass";
 import HistoricalMission from "../pages/HistoricalMission";
 import About from "../pages/About";
 import Quiz from "../pages/Quiz";
+import Commitment from "../pages/Commitment";
 
 const router = createBrowserRouter([
   {
@@ -15,6 +16,7 @@ const router = createBrowserRouter([
       { path: "/historical-mission", element: <HistoricalMission /> },
       { path: "/quiz", element: <Quiz /> },
       { path: "/about", element: <About /> },
+      { path: "/commitment", element: <Commitment /> },
     ],
   },
 ]);

@@ -1,34 +1,40 @@
 import { Link } from "react-router-dom";
 import GroupMembersSection from "../components/GroupMembersSection";
+import Reveal from "../components/Reveal";
 
-const collections = [
-  { icon: "📕", count: "1,240", label: "Tác phẩm kinh điển", desc: "Các tác phẩm gốc của Marx, Engels, Lenin và các nhà kinh điển của chủ nghĩa Mác." },
-  { icon: "📑", count: "3,582", label: "Luận văn nghiên cứu", desc: "Công trình nghiên cứu khoa học về triết học Mác – Lênin từ các trường đại học trong nước và quốc tế." },
-  { icon: "🌐", count: "890", label: "Bản dịch quốc tế", desc: "Tài liệu được dịch từ nhiều ngôn ngữ, giúp tiếp cận kho tri thức trên toàn thế giới." },
-  { icon: "🖼️", count: "520", label: "Tư liệu hình ảnh", desc: "Ảnh lịch sử, chân dung các nhà tư tưởng lớn và tư liệu minh họa quý giá." },
+const documentStructure = [
+  {
+    title: "1. Quan điểm cơ bản về GCCN",
+    desc: "Làm rõ khái niệm GCCN, phương thức lao động công nghiệp và vị trí của GCCN trong quan hệ sản xuất tư bản chủ nghĩa.",
+    link: "/working-class",
+  },
+  {
+    title: "2. Nội dung sứ mệnh lịch sử",
+    desc: "Phân tích 3 phương diện kinh tế, chính trị - xã hội, văn hóa - tư tưởng của sứ mệnh lịch sử.",
+    link: "/historical-mission",
+  },
+  {
+    title: "3. Điều kiện quy định sứ mệnh",
+    desc: "Bao gồm điều kiện khách quan (địa vị kinh tế - xã hội) và điều kiện chủ quan (Đảng, liên minh giai cấp, phát triển GCCN).",
+    link: "/historical-mission",
+  },
+  {
+    title: "4. Đặc điểm GCCN hiện nay",
+    desc: "Xu hướng tri thức hóa, toàn cầu hóa và những biến đổi trong đời sống - lao động của GCCN hiện đại.",
+    link: "/working-class",
+  },
+  {
+    title: "5. Sứ mệnh GCCN Việt Nam",
+    desc: "Nêu đặc thù lịch sử, vai trò lãnh đạo cách mạng và bảng so sánh GCCN thế kỷ XIX - hiện nay.",
+    link: "/historical-mission",
+  },
 ];
 
-const subjects = [
-  {
-    title: "Duy vật biện chứng",
-    desc: "Hệ thống quan điểm về thế giới quan và phương pháp luận khoa học của chủ nghĩa Mác – Lênin.",
-    link: "/working-class",
-  },
-  {
-    title: "Duy vật lịch sử",
-    desc: "Học thuyết về quy luật phát triển của xã hội loài người và vai trò của sản xuất vật chất.",
-    link: "/historical-mission",
-  },
-  {
-    title: "Kinh tế chính trị Mác – Lênin",
-    desc: "Phân tích phương thức sản xuất tư bản chủ nghĩa, quy luật giá trị thặng dư và sự vận động của tư bản.",
-    link: "/working-class",
-  },
-  {
-    title: "Chủ nghĩa xã hội khoa học",
-    desc: "Lý luận về con đường đi lên chủ nghĩa xã hội và vai trò lãnh đạo của Đảng Cộng sản.",
-    link: "/historical-mission",
-  },
+const references = [
+  "Giáo trình Triết học Mác - Lênin (Bộ GD&ĐT)",
+  "C. Mác và Ph. Ăngghen Toàn tập",
+  "V.I. Lênin Toàn tập",
+  "Tài liệu nội bộ môn MLN131 - phần GCCN và sứ mệnh lịch sử",
 ];
 
 export default function About() {
@@ -39,57 +45,34 @@ export default function About() {
         <div className="max-w-4xl mx-auto">
           <p className="text-xs font-bold tracking-widest text-red-400 uppercase mb-3">THƯ VIỆN</p>
           <h1 className="font-serif text-4xl md:text-5xl font-black mb-4">
-            Kho Lưu Trữ <span className="italic text-red-400">Triết Học</span>
+            Tổng Quan <span className="italic text-red-400">Nội Dung Mới</span>
           </h1>
           <p className="text-gray-400 text-base max-w-2xl leading-relaxed">
-            Nơi lưu giữ, nghiên cứu và phát huy các giá trị tư tưởng của chủ nghĩa Mác – Lênin
-            cho các thế hệ hiện tại và mai sau.
+            Trang tổng hợp cấu trúc kiến thức đã cập nhật theo tài liệu mới, giúp người học
+            nắm nhanh các phần trọng tâm trước khi đi sâu vào từng chuyên mục.
           </p>
         </div>
       </div>
 
       <div className="max-w-5xl mx-auto px-4 py-16 space-y-16">
-        {/* Archive stats */}
-        <section>
+        {/* Structure */}
+        <Reveal>
           <div className="flex items-center gap-4 mb-8">
             <h2 className="text-sm font-black text-red-700 uppercase tracking-widest whitespace-nowrap">
-              BỘ SƯU TẬP TÀI LIỆU
-            </h2>
-            <div className="flex-1 h-px bg-gray-200" />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-gray-200 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
-            {collections.map((col) => (
-              <div key={col.label} className="p-6 text-center hover:bg-gray-50 transition-colors">
-                <div className="text-3xl mb-3">{col.icon}</div>
-                <div className="text-3xl font-black text-red-700 font-serif mb-1">{col.count}</div>
-                <div className="text-xs font-bold text-gray-900 uppercase tracking-wide mb-3">
-                  {col.label}
-                </div>
-                <p className="text-xs text-gray-500 leading-relaxed">{col.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Subjects */}
-        <section>
-          <div className="flex items-center gap-4 mb-8">
-            <h2 className="text-sm font-black text-red-700 uppercase tracking-widest whitespace-nowrap">
-              CÁC CHUYÊN MỤC
+              CẤU TRÚC TÀI LIỆU CẬP NHẬT
             </h2>
             <div className="flex-1 h-px bg-gray-200" />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-gray-200">
-            {subjects.map((s) => (
-              <div key={s.title} className="bg-white p-6 hover:bg-gray-50 transition-colors">
+            {documentStructure.map((item) => (
+              <div key={item.title} className="bg-white p-6 hover:bg-gray-50 transition-colors">
                 <h3 className="text-sm font-black text-gray-900 mb-2 uppercase tracking-wide">
-                  {s.title}
+                  {item.title}
                 </h3>
-                <p className="text-sm text-gray-500 leading-relaxed mb-4">{s.desc}</p>
+                <p className="text-sm text-gray-500 leading-relaxed mb-4">{item.desc}</p>
                 <Link
-                  to={s.link}
+                  to={item.link}
                   className="text-xs font-bold text-red-700 hover:text-red-900 tracking-wider"
                 >
                   XEM CHI TIẾT →
@@ -97,10 +80,10 @@ export default function About() {
               </div>
             ))}
           </div>
-        </section>
+        </Reveal>
 
         {/* About project */}
-        <section>
+        <Reveal>
           <div className="flex items-center gap-4 mb-8">
             <h2 className="text-sm font-black text-red-700 uppercase tracking-widest whitespace-nowrap">
               VỀ DỰ ÁN
@@ -114,9 +97,9 @@ export default function About() {
                 🎯 Mục đích
               </h3>
               <p className="text-sm text-gray-600 leading-relaxed">
-                Xây dựng website giáo dục trực tuyến giúp sinh viên dễ dàng tiếp cận nội dung
-                môn Triết học Mác – Lênin (MLN131), tập trung vào chủ đề{" "}
-                <strong>sứ mệnh lịch sử của giai cấp công nhân</strong>.
+                Đồng bộ nội dung website theo tài liệu mới để phục vụ học tập môn MLN131,
+                đặc biệt nhấn mạnh phần <strong>bảng so sánh giai cấp công nhân</strong> và nội dung
+                sứ mệnh lịch sử trong bối cảnh hiện đại.
               </p>
             </div>
 
@@ -125,10 +108,9 @@ export default function About() {
                 📖 Tài liệu tham khảo
               </h3>
               <ul className="text-sm text-gray-600 space-y-2">
-                <li>• Giáo trình Triết học Mác – Lênin (Bộ GD&ĐT)</li>
-                <li>• C. Mác và Ph. Ăngghen Toàn tập</li>
-                <li>• V.I. Lênin Toàn tập</li>
-                <li>• NXB Chính trị Quốc gia</li>
+                {references.map((item) => (
+                  <li key={item}>• {item}</li>
+                ))}
               </ul>
             </div>
 
@@ -158,7 +140,7 @@ export default function About() {
               </p>
             </div>
           </div>
-        </section>
+        </Reveal>
 
         <GroupMembersSection />
 

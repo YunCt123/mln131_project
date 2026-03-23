@@ -39,16 +39,6 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="text-yellow-400 font-bold text-xs tracking-widest uppercase mb-4">LIÊN HỆ</h4>
-            <ul className="space-y-3 text-sm">
-              <li className="flex items-center gap-2"><span>✉️</span><span>lienhe@triethoc-ml.vn</span></li>
-              <li className="flex items-center gap-2"><span>📍</span><span>Hà Nội, Việt Nam</span></li>
-              <li className="flex items-center gap-2"><span>📞</span><span>+84 (0) 123 456 789</span></li>
-            </ul>
-          </div>
         </div>
 
         <div className="mt-10 pt-6 border-t border-gray-800 text-center text-xs text-gray-600">

@@ -4,6 +4,7 @@ const navLinks = [
   { to: "/", label: "TRANG CHỦ" },
   { to: "/working-class", label: "HỆ TƯ TƯỞNG" },
   { to: "/historical-mission", label: "LỊCH SỬ" },
+  { to: "/commitment", label: "CAM KẾT" },
   { to: "/quiz", label: "QUIZ" },
   { to: "/about", label: "THƯ VIỆN" },
 ];

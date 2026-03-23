@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Reveal from "../components/Reveal";
 
 const missionTasks = [
   {
@@ -44,6 +45,77 @@ const subjectiveConditions = [
   },
 ];
 
+const vietnamFeatures = [
+  {
+    title: "Nguồn gốc lịch sử",
+    desc: "Giai cấp công nhân Việt Nam ra đời trước giai cấp tư sản dân tộc, gắn với quá trình khai thác thuộc địa của thực dân Pháp.",
+  },
+  {
+    title: "Vai trò lãnh đạo cách mạng",
+    desc: "Giai cấp công nhân là lực lượng lãnh đạo cách mạng thông qua đội tiên phong là Đảng Cộng sản Việt Nam.",
+  },
+  {
+    title: "Nhiệm vụ hiện nay",
+    desc: "Đi đầu trong công nghiệp hóa, hiện đại hóa; giữ vững bản chất giai cấp công nhân của Đảng; là nòng cốt trong khối đại đoàn kết toàn dân tộc.",
+  },
+];
+
+const comparisonRows = [
+  {
+    criterion: "Công cụ và phương thức sản xuất",
+    xix: "Gắn liền với máy móc cơ khí, hơi nước; sản xuất dây chuyền còn thô sơ.",
+    now: "Gắn liền với công nghệ cao, tự động hóa, điện tử, IoT và AI.",
+  },
+  {
+    criterion: "Trình độ và tính chất lao động",
+    xix: "Chủ yếu lao động cơ bắp (công nhân áo xanh), trình độ văn hóa và chuyên môn còn thấp.",
+    now: "Xu hướng tri thức hóa (công nhân áo trắng/áo xám), đòi hỏi kỹ năng chuyên môn, kỹ năng mềm và sáng tạo cao.",
+  },
+  {
+    criterion: "Quan hệ sở hữu tư liệu sản xuất",
+    xix: "Hoàn toàn không có tư liệu sản xuất, chỉ bán sức lao động để sống.",
+    now: "Vẫn không làm chủ tư liệu sản xuất chủ yếu, nhưng một bộ phận có cổ phần, sở hữu một phần nhỏ tư bản qua cổ phiếu.",
+  },
+  {
+    criterion: "Đời sống và thu nhập",
+    xix: "Bần cùng hóa, mức lương tối thiểu chỉ đủ tái tạo sức lao động đơn giản.",
+    now: "Đời sống được cải thiện đáng kể; một bộ phận có thu nhập cao và thuộc tầng lớp trung lưu.",
+  },
+  {
+    criterion: "Địa vị chính trị - xã hội",
+    xix: "Là giai cấp đối kháng trực tiếp, quyết liệt với giai cấp tư sản.",
+    now: "Sự đối kháng vẫn tồn tại nhưng hình thức đấu tranh đa dạng hơn qua pháp luật, thương lượng và công đoàn.",
+  },
+  {
+    criterion: "Phạm vi và quy mô",
+    xix: "Tập trung chủ yếu ở các nước tư bản phát triển tại châu Âu.",
+    now: "Mang tính toàn cầu hóa; giai cấp công nhân ở các nước đang phát triển tăng nhanh về số lượng.",
+  },
+];
+
+const relatedVideos = [
+  {
+    title: "Vai trò lịch sử của giai cấp công nhân Việt Nam (Đài PT-TH An Giang)",
+    url: "https://www.youtube.com/watch?v=-hr-F2GxvLs",
+  },
+  {
+    title: "Tư liệu tham khảo 1",
+    url: "http://youtube.com/watch?v=gpmJJoYpnOk",
+  },
+  {
+    title: "Tư liệu tham khảo 2",
+    url: "https://www.youtube.com/watch?v=ZBexDD2V9Cs",
+  },
+  {
+    title: "Tư liệu tham khảo 3",
+    url: "https://www.youtube.com/watch?v=dLsBPvi6RII",
+  },
+  {
+    title: "Tư liệu tham khảo 4",
+    url: "https://www.youtube.com/watch?v=VDxDbodJFeQ",
+  },
+];
+
 export default function HistoricalMission() {
   return (
     <div className="bg-white">
@@ -56,17 +128,18 @@ export default function HistoricalMission() {
           </h1>
           <p className="text-gray-400 text-base max-w-2xl leading-relaxed">
             Nội dung sứ mệnh lịch sử của giai cấp công nhân và các điều kiện để biến sứ mệnh đó
-            từ khả năng khách quan thành hiện thực cách mạng.
+            từ khả năng khách quan thành hiện thực; đồng thời làm rõ đặc thù GCCN Việt Nam và
+            bảng so sánh GCCN thế kỷ XIX với hiện nay.
           </p>
         </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-16 space-y-16">
         {/* Section 3 */}
-        <section>
+        <Reveal>
           <div className="flex items-center gap-4 mb-8">
             <h2 className="text-sm font-black text-red-700 uppercase tracking-widest whitespace-nowrap">
-              2. NỘI DUNG SỨ MỆNH LỊCH SỬ
+              1. NỘI DUNG SỨ MỆNH LỊCH SỬ
             </h2>
             <div className="flex-1 h-px bg-gray-200" />
           </div>
@@ -93,13 +166,13 @@ export default function HistoricalMission() {
               </div>
             ))}
           </div>
-        </section>
+        </Reveal>
 
         {/* Section 4 */}
-        <section>
+        <Reveal>
           <div className="flex items-center gap-4 mb-8">
             <h2 className="text-sm font-black text-red-700 uppercase tracking-widest whitespace-nowrap">
-              3. ĐIỀU KIỆN KHÁCH QUAN
+              2. ĐIỀU KIỆN KHÁCH QUAN
             </h2>
             <div className="flex-1 h-px bg-gray-200" />
           </div>
@@ -119,13 +192,13 @@ export default function HistoricalMission() {
               </div>
             ))}
           </div>
-        </section>
+        </Reveal>
 
         {/* Section 4 */}
-        <section>
+        <Reveal>
           <div className="flex items-center gap-4 mb-8">
             <h2 className="text-sm font-black text-red-700 uppercase tracking-widest whitespace-nowrap">
-              4. ĐIỀU KIỆN CHỦ QUAN
+              3. ĐIỀU KIỆN CHỦ QUAN
             </h2>
             <div className="flex-1 h-px bg-gray-200" />
           </div>
@@ -146,7 +219,75 @@ export default function HistoricalMission() {
               ))}
             </div>
           </div>
-        </section>
+        </Reveal>
+
+        {/* Section 5 */}
+        <Reveal>
+          <div className="flex items-center gap-4 mb-8">
+            <h2 className="text-sm font-black text-red-700 uppercase tracking-widest whitespace-nowrap">
+              4. SỨ MỆNH GCCN VIỆT NAM
+            </h2>
+            <div className="flex-1 h-px bg-gray-200" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            {vietnamFeatures.map((item) => (
+              <article key={item.title} className="border border-gray-200 bg-white p-6">
+                <h3 className="text-xs font-black text-gray-900 uppercase tracking-wide mb-3">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="border border-gray-200 bg-white overflow-x-auto">
+            <div className="px-5 py-4 border-b border-gray-200 bg-gray-50">
+              <h3 className="text-xs font-black text-red-700 uppercase tracking-widest">
+                BẢNG SO SÁNH GIAI CẤP CÔNG NHÂN THẾ KỶ XIX VÀ HIỆN NAY
+              </h3>
+            </div>
+
+            <table className="min-w-230 w-full text-left">
+              <thead>
+                <tr className="bg-gray-900 text-white">
+                  <th className="px-5 py-3 text-xs font-black uppercase tracking-wider">Tiêu chí</th>
+                  <th className="px-5 py-3 text-xs font-black uppercase tracking-wider">GCCN thế kỷ XIX</th>
+                  <th className="px-5 py-3 text-xs font-black uppercase tracking-wider">GCCN hiện nay</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonRows.map((row) => (
+                  <tr key={row.criterion} className="border-t border-gray-200 align-top">
+                    <td className="px-5 py-4 text-sm font-bold text-gray-900">{row.criterion}</td>
+                    <td className="px-5 py-4 text-sm text-gray-600 leading-relaxed">{row.xix}</td>
+                    <td className="px-5 py-4 text-sm text-gray-600 leading-relaxed">{row.now}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="mt-8 border border-gray-200 bg-gray-50 p-6">
+            <h3 className="text-xs font-black text-gray-900 uppercase tracking-wide mb-4">
+              Video tư liệu tham khảo
+            </h3>
+            <ul className="space-y-2">
+              {relatedVideos.map((video) => (
+                <li key={video.url}>
+                  <a
+                    href={video.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-sm text-red-700 hover:text-red-900 underline"
+                  >
+                    {video.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
 
         {/* Navigation */}
         <div className="flex gap-4">

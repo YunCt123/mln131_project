@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { MLN_KNOWLEDGE_TEXT } from "../data/mlnKnowledge";
+import { answerFromLocalKnowledge, MLN_KNOWLEDGE_TEXT } from "../data/mlnKnowledge";
 
 type Message = {
   role: "user" | "model";
@@ -8,7 +8,14 @@ type Message = {
 };
 
 const GEMINI_MODEL = "gemini-2.5-flash";
-const SYSTEM_PROMPT = `Bạn là trợ lý AI cho môn Triết học Mác - Lênin (MLN131). Trả lời bằng tiếng Việt, ngắn gọn, chính xác, tập trung vào kiến thức trong dữ liệu.
+const SYSTEM_PROMPT = `Bạn là trợ lý AI cho môn Triết học Mác - Lênin (MLN131).
+
+YÊU CẦU BẮT BUỘC:
+- Trả lời bằng tiếng Việt, rõ ràng, có cấu trúc gạch đầu dòng khi phù hợp.
+- Ưu tiên tính chính xác theo dữ liệu đã cho; không bịa thông tin.
+- Nếu người dùng hỏi theo bối cảnh hiện nay (ví dụ 2026), được phép suy luận từ dữ liệu môn học nhưng phải nêu rõ đó là suy luận.
+- Mỗi câu trả lời nên có 3 phần khi phù hợp: Khái quát, Ý chính, Kết luận ngắn.
+- Nếu câu hỏi nằm ngoài dữ liệu môn học, nói rõ giới hạn và đề nghị người dùng cung cấp thêm tài liệu.
 
 DỮ LIỆU:
 ${MLN_KNOWLEDGE_TEXT}`;
@@ -30,8 +37,8 @@ async function callGemini(messages: Message[]): Promise<string> {
       parts: [{ text: m.text }]
     })),
     generationConfig: {
-      temperature: 0.5,
-      maxOutputTokens: 800
+      temperature: 0.35,
+      maxOutputTokens: 1400
     }
   };
 
@@ -77,6 +84,12 @@ export default function MLNChatBot() {
     setLoading(true);
 
     try {
+      const localAnswer = answerFromLocalKnowledge(text);
+      if (localAnswer) {
+        setMessages((prev) => [...prev, { role: "model", text: localAnswer }]);
+        return;
+      }
+
       const reply = await callGemini(history);
       setMessages((prev) => [...prev, { role: "model", text: reply }]);
     } catch (error) {
@@ -91,7 +104,7 @@ export default function MLNChatBot() {
     }
   }
 
-  function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+  function handleKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>) {
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
       void handleSend();
@@ -133,7 +146,8 @@ export default function MLNChatBot() {
                     {[
                       "Giai cấp công nhân là gì?",
                       "Sứ mệnh lịch sử gồm những gì?",
-                      "Điều kiện chủ quan là gì?"
+                      "Điều kiện chủ quan là gì?",
+                      "Bối cảnh giai cấp công nhân năm 2026"
                     ].map((suggestion) => (
                       <button
                         key={suggestion}
@@ -167,8 +181,14 @@ export default function MLNChatBot() {
 
               {loading && (
                 <div className="flex justify-start">
-                  <div className="bg-white border border-gray-200 text-gray-500 px-3 py-2 rounded-lg rounded-bl-none text-sm">
-                    Đang trả lời...
+                  <div className="bg-white border border-gray-200 text-gray-500 px-3 py-2 rounded-lg rounded-bl-none text-sm inline-flex items-center gap-2">
+                    <span>Đang trả lời</span>
+                    <motion.span
+                      animate={{ opacity: [0.2, 1, 0.2] }}
+                      transition={{ duration: 1.2, repeat: Infinity }}
+                    >
+                      ...
+                    </motion.span>
                   </div>
                 </div>
               )}
@@ -178,14 +198,14 @@ export default function MLNChatBot() {
 
             <footer className="p-3 border-t border-gray-200 bg-white">
               <div className="flex gap-2">
-                <input
-                  type="text"
+                <textarea
                   value={input}
                   onChange={(event) => setInput(event.target.value)}
                   onKeyDown={handleKeyDown}
                   disabled={loading}
-                  placeholder="Nhập câu hỏi..."
-                  className="flex-1 border border-gray-300 px-3 py-2 text-sm outline-none focus:border-red-500"
+                  placeholder="Nhập câu hỏi... (Enter để gửi, Shift+Enter để xuống dòng)"
+                  rows={2}
+                  className="flex-1 resize-none border border-gray-300 px-3 py-2 text-sm outline-none focus:border-red-500"
                 />
                 <button
                   type="button"

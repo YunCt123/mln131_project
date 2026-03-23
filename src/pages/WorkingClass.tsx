@@ -1,25 +1,46 @@
 import { Link } from "react-router-dom";
+import Reveal from "../components/Reveal";
 
 const characteristics = [
   {
     icon: "🏭",
     title: "Hình thành cùng nền đại công nghiệp",
-    desc: "Giai cấp công nhân là một tập đoàn xã hội ổn định, ra đời và phát triển gắn với tiến trình công nghiệp hóa hiện đại.",
+    desc: "Giai cấp công nhân là tập đoàn xã hội ổn định, hình thành và phát triển cùng tiến trình của nền công nghiệp hiện đại.",
   },
   {
     icon: "⚙️",
-    title: "Gắn với phương thức sản xuất hiện đại",
-    desc: "Họ trực tiếp hoặc gián tiếp vận hành công cụ sản xuất có tính công nghiệp ngày càng hiện đại và xã hội hóa cao.",
+    title: "Phương thức lao động công nghiệp",
+    desc: "Là những người trực tiếp hoặc gián tiếp vận hành các công cụ sản xuất có tính chất công nghiệp ngày càng hiện đại và xã hội hóa cao.",
   },
   {
     icon: "🚫",
-    title: "Không có tư liệu sản xuất",
-    desc: "Trong xã hội tư bản chủ nghĩa, công nhân buộc phải bán sức lao động cho nhà tư bản để sinh sống.",
+    title: "Địa vị trong quan hệ sản xuất tư bản",
+    desc: "Trong chủ nghĩa tư bản, công nhân không có tư liệu sản xuất, buộc phải bán sức lao động cho nhà tư bản để sống.",
   },
   {
     icon: "⛓️",
     title: "Bị bóc lột giá trị thặng dư",
-    desc: "Đây là địa vị kinh tế điển hình của giai cấp công nhân trong quan hệ sản xuất tư bản chủ nghĩa.",
+    desc: "Đây là địa vị kinh tế điển hình của giai cấp công nhân trong hệ thống quan hệ sản xuất tư bản chủ nghĩa.",
+  },
+];
+
+const modernFeatures = [
+  {
+    title: "Xu hướng tri thức hóa",
+    desc: "Công nhân hiện đại có trình độ học vấn và chuyên môn ngày càng cao, xuất hiện ngày càng nhiều lao động " +
+      "áo trắng, áo xám trong các ngành công nghệ.",
+  },
+  {
+    title: "Biến đổi đời sống và thu nhập",
+    desc: "Đời sống của một bộ phận công nhân được cải thiện đáng kể; một số người có cổ phần hoặc sở hữu một phần nhỏ tư bản qua cổ phiếu.",
+  },
+  {
+    title: "Tính toàn cầu hóa",
+    desc: "Giai cấp công nhân tham gia sâu vào chuỗi cung ứng toàn cầu, phân bố rộng ở cả các nước phát triển và đang phát triển.",
+  },
+  {
+    title: "Bản chất không thay đổi",
+    desc: "Dù hình thức lao động và đấu tranh thay đổi, công nhân vẫn cơ bản không làm chủ tư liệu sản xuất chủ yếu và vẫn chịu bóc lột giá trị thặng dư.",
   },
 ];
 
@@ -34,15 +55,15 @@ export default function WorkingClass() {
             Giai Cấp <span className="italic text-red-400">Công Nhân</span>
           </h1>
           <p className="text-gray-400 text-base max-w-2xl leading-relaxed">
-            Khái niệm và đặc điểm cốt lõi của giai cấp công nhân theo chủ nghĩa Mác – Lênin,
-            làm nền tảng để hiểu sứ mệnh lịch sử của giai cấp này.
+            Quan điểm cơ bản của chủ nghĩa Mác - Lênin về giai cấp công nhân: khái niệm,
+            đặc điểm nhận diện và những biến đổi của giai cấp công nhân trong bối cảnh hiện nay.
           </p>
         </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-16 space-y-16">
         {/* Section 1 */}
-        <section>
+        <Reveal>
           <div className="flex items-center gap-4 mb-8">
             <h2 className="text-sm font-black text-red-700 uppercase tracking-widest whitespace-nowrap">
               1. KHÁI NIỆM GIAI CẤP CÔNG NHÂN
@@ -72,10 +93,10 @@ export default function WorkingClass() {
               — Karl Marx &amp; Friedrich Engels, Tuyên ngôn của Đảng Cộng sản (1848)
             </p>
           </div>
-        </section>
+        </Reveal>
 
         {/* Section 2 */}
-        <section>
+        <Reveal>
           <div className="flex items-center gap-4 mb-8">
             <h2 className="text-sm font-black text-red-700 uppercase tracking-widest whitespace-nowrap">
               2. ĐẶC ĐIỂM CỦA GIAI CẤP CÔNG NHÂN
@@ -110,7 +131,31 @@ export default function WorkingClass() {
             Những đặc điểm này tạo nên vai trò lịch sử đặc biệt của giai cấp công nhân trong sự
             phát triển của xã hội.
           </p>
-        </section>
+        </Reveal>
+
+        {/* Section 4 */}
+        <Reveal>
+          <div className="flex items-center gap-4 mb-8">
+            <h2 className="text-sm font-black text-red-700 uppercase tracking-widest whitespace-nowrap">
+              3. ĐẶC ĐIỂM GCCN HIỆN NAY
+            </h2>
+            <div className="flex-1 h-px bg-gray-200" />
+          </div>
+
+          <p className="text-gray-600 leading-relaxed mb-8">
+            Trong bối cảnh thế kỷ 21, giai cấp công nhân có nhiều thay đổi về trình độ, cơ cấu lao động
+            và phạm vi hoạt động, nhưng bản chất kinh tế - xã hội cốt lõi vẫn không thay đổi.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {modernFeatures.map((item) => (
+              <article key={item.title} className="border border-gray-200 bg-white p-6">
+                <h3 className="text-xs font-black text-gray-900 uppercase tracking-wide mb-3">{item.title}</h3>
+                <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
+              </article>
+            ))}
+          </div>
+        </Reveal>
 
         {/* Conclusion */}
         <div className="bg-gray-900 text-white p-8">
