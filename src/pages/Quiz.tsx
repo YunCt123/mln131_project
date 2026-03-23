@@ -323,8 +323,7 @@ export default function Quiz() {
             <div className="border border-gray-200 bg-gray-50 p-5">
               <p className="text-xs font-black uppercase tracking-widest text-red-700 mb-2">Hướng dẫn nhanh</p>
               <p className="text-sm text-gray-700 leading-relaxed">
-                Chọn số câu ở khung bên phải để chuyển nhanh. Mỗi lần chỉ cần tập trung 1 câu, không
-                phải kéo dài toàn bộ trang.
+                Chọn số câu ở khung bên phải để chuyển nhanh
               </p>
             </div>
 

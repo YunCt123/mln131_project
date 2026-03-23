@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import GroupMembersSection from "../components/GroupMembersSection";
 
 const collections = [
   { icon: "📕", count: "1,240", label: "Tác phẩm kinh điển", desc: "Các tác phẩm gốc của Marx, Engels, Lenin và các nhà kinh điển của chủ nghĩa Mác." },
@@ -158,6 +159,8 @@ export default function About() {
             </div>
           </div>
         </section>
+
+        <GroupMembersSection />
 
         {/* Back to content */}
         <div className="flex gap-4">
